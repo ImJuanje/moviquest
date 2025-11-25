@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profe.css">
+    <title>Document</title>
+</head>
+<body>
+    
+<!-- Añade esto en tu sección de profesor -->
+<section id="teacher-panel" class="collapsible-section">
+    <div class="section-header">
+       
+        <h2>👨‍🏫 Panel del Profesor - Gestión de Retos</h2>
+        <div class="toggle-icon">⬇️</div>
+    </div>
+    <div class="section-content">
+         <button id="volver-btn" class="volver-btn" title="Volver al panel principal">
+            ← Volver a Alumnos
+        </button>
+        <!-- Contador de retos -->
+        <div class="challenges-counter">
+            
+            <div class="counter-item">
+                <span class="counter-number" id="weekly-count">0/1</span>
+                <span class="counter-label">Reto Semanal</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="daily-count">0/3</span>
+                <span class="counter-label">Retos Diarios</span>
+            </div>
+        </div>
+
+        <!-- Formulario para crear retos -->
+        <div class="challenge-forms">
+            <!-- Formulario Reto Semanal -->
+            <div class="challenge-form-card">
+                <h3>📅 Crear Reto Semanal</h3>
+                <form id="weekly-challenge-form" class="challenge-form">
+                    <div class="form-group">
+                        <label for="weekly-title">Título del Reto:</label>
+                        <input type="text" id="weekly-title" required maxlength="100" placeholder="Ej: Camina 50,000 pasos esta semana">
+                    </div>
+                    <div class="form-group">
+                        <label for="weekly-description">Descripción:</label>
+                        <textarea id="weekly-description" required maxlength="500" placeholder="Describe el reto semanal..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="weekly-target">Meta de pasos:</label>
+                        <input type="number" id="weekly-target" required min="1000" max="1000000" placeholder="50000">
+                    </div>
+                    <div class="form-group">
+                        <label for="weekly-reward">Recompensa (pasos):</label>
+                        <input type="number" id="weekly-reward" required min="100" max="10000" placeholder="1000">
+                    </div>
+                    <button type="submit" id="create-weekly-btn" class="create-btn">✨ Crear Reto Semanal</button>
+                </form>
+            </div>
+
+            <!-- Formulario Retos Diarios -->
+            <div class="challenge-form-card">
+                <h3>🌞 Crear Reto Diario</h3>
+                <form id="daily-challenge-form" class="challenge-form">
+                    <div class="form-group">
+                        <label for="daily-title">Título del Reto:</label>
+                        <input type="text" id="daily-title" required maxlength="100" placeholder="Ej: Camina 5,000 pasos hoy">
+                    </div>
+                    <div class="form-group">
+                        <label for="daily-description">Descripción:</label>
+                        <textarea id="daily-description" required maxlength="500" placeholder="Describe el reto diario..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="daily-type">Tipo de reto:</label>
+                        <select id="daily-type" required>
+                            <option value="">Selecciona el tipo</option>
+                            <option value="steps">Pasos diarios</option>
+                            <option value="record">Récord personal</option>
+                            <option value="consecutive">Días consecutivos</option>
+                            <option value="custom">Personalizado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="daily-target">Meta:</label>
+                        <input type="number" id="daily-target" required min="100" max="50000" placeholder="5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="daily-reward">Recompensa (pasos):</label>
+                        <input type="number" id="daily-reward" required min="50" max="5000" placeholder="200">
+                    </div>
+                    <button type="submit" id="create-daily-btn" class="create-btn">⭐ Crear Reto Diario</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Lista de retos activos -->
+        <div class="active-challenges">
+            <h3>🎯 Retos Activos</h3>
+            <div id="weekly-challenges-list" class="challenges-list">
+                <!-- Retos semanales se insertarán aquí -->
+            </div>
+            <div id="daily-challenges-list" class="challenges-list">
+                <!-- Retos diarios se insertarán aquí -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="profe.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

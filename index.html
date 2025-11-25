@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador de Pasos - Profesor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+    <!-- Elementos decorativos -->
+  <div class="decoracion globo-1"></div>
+  <div class="decoracion globo-2"></div>
+  <main>
+    <!-- Panel de Estadísticas Lateral -->
+  <aside id="stats-panel">
+      <!-- Total de pasos de la clase -->
+      <div class="stat-card">
+          <div class="stat-header">
+              <h3>🏆 Total de la Clase</h3>
+              <button id="reset-stats" class="reset-btn" title="Reiniciar contadores semanales">🔄</button>
+          </div>
+          <div class="stat-content">
+              <div class="total-steps">
+                  <span class="steps-number" id="total-steps">0</span>
+                  <span class="steps-label">pasos totales</span>
+              </div>
+              <div class="week-info">
+                  <span id="week-range">Semana actual</span>
+              </div>
+          </div>
+      </div>
+
+      <!-- Top 5 alumnos -->
+      <div class="stat-card">
+          <div class="stat-header">
+              <h3>⭐ Top 5 Campeones</h3>
+              <span class="trophy">🏅</span>
+          </div>
+          <div class="stat-content">
+              <div id="top-students" class="top-list">
+                  <!-- Se generará dinámicamente -->
+                  <div class="empty-state">¡Añade alumnos para ver el ranking!</div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Información semanal -->
+      <div class="stat-card info-card">
+          <div class="stat-header">
+              <h3>📅 Información</h3>
+          </div>
+          <div class="stat-content">
+              <p>Los pasos se reinician automáticamente cada lunes.</p>
+              <div class="progress-container">
+                  <div class="progress-bar">
+                      <div class="progress-fill" id="week-progress"></div>
+                  </div>
+                  <span class="progress-text" id="progress-text">0% de la semana</span>
+              </div>
+          </div>
+      </div>
+  </aside>
+
+  <!-- Panel de Retos Semanales -->
+  <aside id="challenges-panel">
+      <!-- Reto Grupal -->
+      <div class="challenge-card group-challenge" data-type="group">
+          <div class="challenge-header">
+              <h3>👥 Reto Grupal</h3>
+              <div class="reward-badge">🏆 +1000 pasos</div>
+          </div>
+          <div class="challenge-content">
+              <p>¡Entre todos conseguimos 50,000 pasos esta semana!</p>
+              <div class="progress-container">
+                  <div class="progress-bar">
+                      <div class="progress-fill" id="group-progress"></div>
+                  </div>
+                  <div class="progress-info">
+                      <span id="group-progress-text">0/50,000 pasos</span>
+                      <span class="completion-count" id="group-completion">0 alumnos</span>
+                  </div>
+              </div>
+              <button class="view-rewards-btn" data-challenge="group">👀 Ver Recompensas</button>
+          </div>
+      </div>
+
+      <!-- Retos Individuales -->
+      <div class="challenge-card individual-challenges">
+          <div class="challenge-header">
+              <h3>⭐ Retos Individuales</h3>
+              <div class="week-badge">Semana ${getCurrentWeek()}</div>
+          </div>
+          <div class="challenges-list">
+              <!-- Reto Individual 1 -->
+              <div class="individual-challenge clickable" data-challenge="1">
+                  <div class="challenge-info">
+                      <div class="challenge-icon">🚶‍♂️</div>
+                      <div class="challenge-details">
+                          <p class="challenge-text">Camina 5,000 pasos en un día</p>
+                          <div class="reward-small">+200 pasos</div>
+                      </div>
+                  </div>
+                  <div class="challenge-status">
+                      <div class="completion-badge" id="completion-1">
+                          <span class="completed-count">0</span>
+                          <span class="completed-text">completado</span>
+                      </div>
+                      <div class="status-icon">🔍</div>
+                  </div>
+              </div>
+
+              <!-- Reto Individual 2 -->
+              <div class="individual-challenge clickable" data-challenge="2">
+                  <div class="challenge-info">
+                      <div class="challenge-icon">🏃‍♀️</div>
+                      <div class="challenge-details">
+                          <p class="challenge-text">Supera tu récord personal</p>
+                          <div class="reward-small">+300 pasos</div>
+                      </div>
+                  </div>
+                  <div class="challenge-status">
+                      <div class="completion-badge" id="completion-2">
+                          <span class="completed-count">0</span>
+                          <span class="completed-text">completado</span>
+                      </div>
+                      <div class="status-icon">🔍</div>
+                  </div>
+              </div>
+
+              <!-- Reto Individual 3 -->
+              <div class="individual-challenge clickable" data-challenge="3">
+                  <div class="challenge-info">
+                      <div class="challenge-icon">🌈</div>
+                      <div class="challenge-details">
+                          <p class="challenge-text">Completa 3 días consecutivos caminando</p>
+                          <div class="reward-small">+500 pasos</div>
+                      </div>
+                  </div>
+                  <div class="challenge-status">
+                      <div class="completion-badge" id="completion-3">
+                          <span class="completed-count">0</span>
+                          <span class="completed-text">completado</span>
+                      </div>
+                      <div class="status-icon">🔍</div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </aside>
+
+  <!-- Modal de Recompensas -->
+  <div id="rewards-modal" class="modal">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h3 id="modal-title">Recompensas del Reto</h3>
+              <span class="close-modal">&times;</span>
+          </div>
+          <div class="modal-body">
+              <div class="challenge-info-modal">
+                  <p id="modal-description"></p>
+                  <div class="reward-info">
+                      <span class="reward-amount" id="modal-reward">+0 pasos</span>
+                      <span class="reward-type">por alumno</span>
+                  </div>
+              </div>
+              
+              <div class="students-list-container">
+                  <h4>Alumnos que completaron el reto:</h4>
+                  <div id="completed-students-list" class="students-list">
+                      <!-- Lista dinámica de alumnos -->
+                  </div>
+              </div>
+              
+              <div class="modal-actions">
+                  <button id="claim-all-rewards" class="claim-all-btn">🎁 Reclamar Todo</button>
+                  <button id="close-modal" class="close-btn">Cerrar</button>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+    <h1>🌍 Panel de Alumnos</h1>
+
+    <button id="profesor-btn" class="profesor-btn" title="Ir al panel del profesor">
+        👨‍🏫 Vista Profesor
+    </button>
+    <section id="students-section" class="collapsible-section">
+        <div class="section-header">
+            <h1>👥 Panel de Alumnos</h1>
+            <div class="toggle-icon">⬇️</div>
+        </div>
+        <div class="section-content">
+            <!-- Formulario para añadir alumno -->
+            <form id="add-student-form">
+                <input type="text" id="student-name" placeholder="Nombre del alumno" required />
+                <input type="url" id="student-photo" placeholder="URL de la foto (opcional)" />
+                <button type="submit">Añadir alumno</button>
+            </form>
+
+            <!-- Contenedor de las cards -->
+            <section id="students-container"></section>
+        </div>
+    </section>
+
+    <!-- Sección de Unidades Colapsable -->
+    <section id="students-section" class="collapsible-section">
+        <div class="section-header">
+            <h2>📚 Unidades Didácticas</h2>
+            <div class="toggle-icon">⬇️</div>
+        </div>
+        <div class="section-content">
+            <div class="tabs">
+                <!-- Botones de pestañas -->
+                <div class="tab-buttons" id="tab-buttons">
+                    <!-- Se generan automáticamente desde JS -->
+                </div>
+
+                <!-- Contenido de las unidades -->
+                <div class="tab-content" id="tab-content">
+                    <!-- Se genera automáticamente desde JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <span>Una idea original de <strong>Samuel Milan Valero</strong></span>
+      </div>
+      <div class="footer-right">
+        <span>Developed by </span>
+        <a href="https://appxpand.com" target="_blank" class="footer-link">AppXpand</a>
+      </div>
+    </div>
+  </footer>
+
+
+  </main>
+
+      <!-- Botón flotante del planeta -->
+    <button id="planet-button" title="Reto diario 🌍">
+      🌍
+    </button>
+
+    <!-- Cuadro emergente para mostrar el reto -->
+    <div id="daily-challenge" class="hidden">
+      <h3>Reto del día</h3>
+      <p id="challenge-text"></p>
+      <button id="close-challenge">Cerrar</button>
+    </div>
+
+  <audio id="unit-audio" preload="none"></audio>
+
+  <script src="index.js"></script>
+</body>
+<!-- Añade esto después del body -->
+<button class="panel-toggle left" title="Mostrar/ocultar estadísticas">📊</button>
+<button class="panel-toggle right" title="Mostrar/ocultar retos">🎯</button>
+</html>
